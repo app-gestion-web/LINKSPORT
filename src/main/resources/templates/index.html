@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Ropa deportiva Link Sport')}"></head>
+<body th:data-auth="${autenticado}" th:data-ctx="@{/}">
+  <nav th:replace="~{fragments/layout :: navbar(true)}"></nav>
+  <div th:replace="~{fragments/layout :: mensajes}"></div>
+
+  <main>
+    <section class="home-hero">
+      <div class="home-hero-copy">
+        <p class="eyebrow"><span></span> MULTIMARCA / LIMA</p>
+        <h1>HECHO PARA<br><em>SEGUIR.</em></h1>
+        <p class="hero-description">Encuentra modelos Nike, adidas, Puma, Reebok, Under Armour y Walon para tu pr&oacute;ximo entrenamiento.</p>
+        <div class="hero-actions"><a class="btn btn-ls-primary" th:href="@{/catalogo}">Descubre la colecci&oacute;n <i class="bi bi-arrow-right"></i></a><a class="hero-link" th:href="@{/equipos}">Personaliza tu equipo</a></div>
+        <div class="hero-index"><span>01</span><span class="hero-index-line"></span><span>COLECCI&Oacute;N 2026</span></div>
+      </div>
+      <div class="home-hero-visual" role="img" aria-label="Modelos con ropa deportiva Link Sport en negro y amarillo">
+        <span class="hero-stamp">MOVE<br>WITH<br>INTENT</span>
+      </div>
+      <div class="hero-vertical">LINK SPORT &mdash; LIMA</div>
+    </section>
+
+    <section class="home-categories section-wrap">
+      <div class="section-heading"><div><p class="eyebrow">MARCAS DEPORTIVAS</p><h2>Compra por marca</h2></div><a class="text-arrow" th:href="@{/catalogo}">Ver todo <i class="bi bi-arrow-up-right"></i></a></div>
+      <div class="category-tiles">
+        <a class="category-tile" th:href="@{/catalogo(marca='Nike')}"><img th:src="@{/imagenes/catalogo/multimarca/nike-dri-fit-academy-01.jpg}" alt="Polo Nike Dri-FIT Academy"><span>Nike<i class="bi bi-arrow-up-right"></i></span></a>
+        <a class="category-tile" th:href="@{/catalogo(marca='adidas')}"><img th:src="@{/imagenes/catalogo/multimarca/adidas-essentials-logo-small-01.jpg}" alt="Polo adidas Essentials Logo Small"><span>adidas<i class="bi bi-arrow-up-right"></i></span></a>
+        <a class="category-tile" th:href="@{/catalogo(marca='Puma')}"><img th:src="@{/imagenes/catalogo/multimarca/puma-essentials-logo-01.jpg}" alt="Polo PUMA Essentials"><span>PUMA<i class="bi bi-arrow-up-right"></i></span></a>
+        <a class="category-tile" th:href="@{/catalogo(marca='Under Armour')}"><img th:src="@{/imagenes/catalogo/multimarca/under-armour-sportstyle-01.jpg}" alt="Polo Under Armour Sportstyle"><span>Under Armour<i class="bi bi-arrow-up-right"></i></span></a>
+        <a class="category-tile" th:href="@{/catalogo(marca='Walon')}"><img th:src="@{/imagenes/catalogo/multimarca/walon-polo-shaker-azul.jpg}" alt="Polo Walon Deportivo Shaker"><span>Walon<i class="bi bi-arrow-up-right"></i></span></a>
+        <a class="category-tile" th:href="@{/catalogo(marca='Reebok')}"><img th:src="@{/imagenes/catalogo/multimarca/reebok-graphic-series-vector-01.jpg}" alt="Polo Reebok Graphic Series Vector"><span>Reebok<i class="bi bi-arrow-up-right"></i></span></a>
+      </div>
+    </section>
+
+    <section class="home-personalized section-wrap" th:if="${not #lists.isEmpty(recomendados)}">
+      <div class="section-heading"><div><p class="eyebrow">HECHO PARA TU RUTINA</p><h2>Para tus deportes</h2></div><a class="text-arrow" th:href="@{/mi-perfil}">Editar preferencias <i class="bi bi-arrow-up-right"></i></a></div>
+      <div class="row row-cols-2 row-cols-lg-4 g-3 g-lg-4 product-grid">
+        <th:block th:each="p, st : ${recomendados}" th:if="${st.index < 4}"><th:block th:replace="~{fragments/layout :: tarjeta(${p})}"></th:block></th:block>
+      </div>
+    </section>
+
+    <section class="home-featured section-wrap">
+      <div class="section-heading"><div><p class="eyebrow">SELECCI&Oacute;N LINK SPORT</p><h2>En movimiento</h2></div><a class="text-arrow" th:href="@{/catalogo}">Explorar cat&aacute;logo <i class="bi bi-arrow-up-right"></i></a></div>
+      <div class="row row-cols-2 row-cols-lg-4 g-3 g-lg-4 product-grid" th:if="${not #lists.isEmpty(destacados)}">
+        <th:block th:each="p : ${destacados}"><th:block th:replace="~{fragments/layout :: tarjeta(${p})}"></th:block></th:block>
+      </div>
+      <div class="home-empty" th:if="${#lists.isEmpty(destacados)}">Muy pronto encontrar&aacute;s aqu&iacute; nuevas prendas destacadas. <a th:href="@{/catalogo}">Ver colecci&oacute;n</a></div>
+    </section>
+
+    <section class="home-team-feature">
+      <div class="team-feature-image"></div>
+      <div class="team-feature-copy"><p class="eyebrow">UN SOLO EQUIPO. MUCHAS FORMAS DE JUGAR.</p><h2>Que se note<br>qui&eacute;nes son.</h2><p>Equipa a tu club, academia o grupo con prendas personalizadas y tallas para todos.</p><a class="btn btn-ls-light" th:href="@{/equipos}">Arma tu pedido de equipo <i class="bi bi-arrow-right"></i></a></div>
+      <span class="team-feature-mark">LS / 26</span>
+    </section>
+
+    <section class="home-offers section-wrap" th:if="${not #lists.isEmpty(ofertas)}">
+      <div class="section-heading"><div><p class="eyebrow">SELECCI&Oacute;N POR TIEMPO LIMITADO</p><h2>En oferta</h2></div><a class="text-arrow" th:href="@{/catalogo(ofertas=true)}">Ver todas las ofertas <i class="bi bi-arrow-up-right"></i></a></div>
+      <div class="row row-cols-2 row-cols-lg-4 g-3 g-lg-4 product-grid">
+        <th:block th:each="p : ${ofertas}"><th:block th:replace="~{fragments/layout :: tarjeta(${p})}"></th:block></th:block>
+      </div>
+    </section>
+
+    <section class="service-strip section-wrap" id="envios">
+      <div><i class="bi bi-truck"></i><span><strong>Entrega a tu puerta</strong><small>Tarifa clara seg&uacute;n tu distrito</small></span></div>
+      <div><i class="bi bi-shop"></i><span><strong>Recojo sin costo</strong><small>Recoge tu pedido en Lince</small></span></div>
+      <div><i class="bi bi-arrow-repeat"></i><span><strong>Devoluciones simples</strong><small>Solic&iacute;talas desde tu cuenta</small></span></div>
+    </section>
+
+    <section class="newsletter-band">
+      <div class="newsletter-copy"><p class="eyebrow">NOVEDADES, SIN RUIDO</p><h2>Lo nuevo te encuentra.</h2><p>Recibe lanzamientos y promociones de Link Sport.</p></div>
+      <a class="btn btn-ls-light" href="#suscripcion">Quiero enterarme <i class="bi bi-arrow-right"></i></a>
+    </section>
+    <section id="suscripcion" class="newsletter-form-section">
+      <div th:if="${mensajeSuscripcion}" class="alert alert-success" th:text="${mensajeSuscripcion}"></div>
+      <form th:action="@{/suscripcion}" th:object="${suscripcionForm}" method="post" class="newsletter-form">
+        <input class="form-control" th:field="*{nombre}" placeholder="Nombres y apellidos" required minlength="5" maxlength="100" aria-label="Nombres y apellidos">
+        <input class="form-control" th:field="*{celular}" placeholder="Celular" inputmode="numeric" pattern="^9\d{8}$" maxlength="9" required aria-label="Celular">
+        <input class="form-control" type="date" th:field="*{fechaNacimiento}" required aria-label="Fecha de nacimiento">
+        <input class="form-control" type="email" th:field="*{correo}" placeholder="Correo electr&oacute;nico" required maxlength="150" aria-label="Correo electr&oacute;nico">
+        <label class="newsletter-consent"><input type="checkbox" th:field="*{aceptoPoliticas}" required> Acepto la pol&iacute;tica de privacidad.</label>
+        <button class="btn btn-ls-primary" type="submit">Suscribirme <i class="bi bi-arrow-right"></i></button>
+      </form>
+    </section>
+  </main>
+
+  <footer th:replace="~{fragments/layout :: footer}"></footer>
+  <th:block th:replace="~{fragments/layout :: carrito}"></th:block>
+  <th:block th:replace="~{fragments/layout :: scripts(true)}"></th:block>
+</body>
+</html>
